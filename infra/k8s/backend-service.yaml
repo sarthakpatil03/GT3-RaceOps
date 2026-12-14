@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  # Service named 'backend' matches Nginx upstream http://backend:5000
+  name: backend
+  labels:
+    app: raceops-backend
+    app.kubernetes.io/part-of: gt3-raceops
+spec:
+  type: ClusterIP
+  selector:
+    app: raceops-backend
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000

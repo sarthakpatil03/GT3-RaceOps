@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: raceops-frontend
+  labels:
+    app: raceops-frontend
+    app.kubernetes.io/part-of: gt3-raceops
+spec:
+  type: ClusterIP
+  selector:
+    app: raceops-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

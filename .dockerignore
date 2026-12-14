@@ -1,0 +1,39 @@
+# ==============================================================================
+# GT3 RaceOps — .dockerignore
+# Prevents local virtualenvs, node_modules, secrets, databases, and caches from
+# entering Docker build contexts.
+# ==============================================================================
+
+.git/
+.github/
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets & local databases
+.env
+**/.env
+.env.*
+**/.env.*
+!backend/.env.example
+!frontend/.env.example
+*.db
+**/*.db
+*.sqlite
+*.sqlite3
+backend/instance/
+
+# Frontend build artifacts & dependencies
+node_modules/
+**/node_modules/
+frontend/dist/
+.vite/
+
+# Documentation & local test outputs
+docs/
+**/*.md
+!backend/requirements*.txt

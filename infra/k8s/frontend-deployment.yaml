@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raceops-frontend
+  labels:
+    app: raceops-frontend
+    app.kubernetes.io/part-of: gt3-raceops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: raceops-frontend
+  template:
+    metadata:
+      labels:
+        app: raceops-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: gt3-raceops-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"

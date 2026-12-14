@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: GT3 RaceOps Dashboards
+    orgId: 1
+    folder: GT3 RaceOps
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raceops-backend
+  labels:
+    app: raceops-backend
+    app.kubernetes.io/part-of: gt3-raceops
+spec:
+  # Single replica required when backed by SQLite + ReadWriteOnce PVC.
+  # Multi-replica production scaling requires migrating DATABASE_URL to PostgreSQL.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: raceops-backend
+  template:
+    metadata:
+      labels:
+        app: raceops-backend
+    spec:
+      containers:
+        - name: backend
+          image: gt3-raceops-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: raceops-config
+          volumeMounts:
+            - name: sqlite-storage
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      volumes:
+        - name: sqlite-storage
+          persistentVolumeClaim:
+            claimName: raceops-sqlite-pvc

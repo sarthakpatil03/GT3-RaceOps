@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050811;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.08), transparent 36%),
+      radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.08), transparent 34%);
+    color: #e2e8f0;
+  }
+}
+
+.panel-surface {
+  background: linear-gradient(180deg, rgba(16, 24, 43, 0.92) 0%, rgba(10, 15, 29, 0.96) 100%);
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.75);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
